@@ -1,0 +1,91 @@
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block: 20px;
+}
+
+thead tr {
+  background-color:rgb(6, 189, 97);
+  color: white;
+}
+thead th:first-child {
+  border-top-left-radius: 1rem;
+}
+
+thead th:last-child {
+  border-top-right-radius: 1rem; 
+}
+
+th, td {
+  width: 10rem;
+  height: 3rem;
+  border: 1px solid #d0cece;
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background-color:rgb(223, 226, 225);
+}
+
+
+
+
+.tableActionsContainer{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.deleteButton{
+    background-color:rgb(202, 1, 1);
+    color: white;
+    border: none;
+    width: 5rem;
+    height: 2rem;
+    border-radius: 1rem;
+}
+.deleteButton:hover{
+    background-color:red;
+}
+
+.updateButton{
+    background-color:rgb(3, 52, 151);
+    color: white;
+    border: none;
+    width: 5rem;
+    height: 2rem;
+    border-radius: 1rem;
+}
+.updateButton:hover{
+    background-color:rgb(1, 113, 250);
+}
+
+.AddButton{
+    position:absolute;
+    right: 0;
+    background-color:rgb(6, 189, 97);
+    color: white;
+    border: none;
+    width: 10rem;
+    height: 2rem;
+    border-radius: 1rem;
+    margin-inline: 10px;
+    margin-inline-end: 1rem;
+}
+.AddButton:hover{
+    background-color:rgb(3, 140, 74);
+}
+
+.SearchInput{
+  width: 20rem;
+  height: 2rem;
+  border-radius: 1rem;
+  border-color: #d0cece;
+  
+}

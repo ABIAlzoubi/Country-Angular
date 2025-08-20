@@ -1,0 +1,42 @@
+<div class="formContainer">
+
+
+
+  <form [formGroup]="countryForm" (ngSubmit)="onSubmit()" class="country-form">
+    <h1 style="color: rgb(3, 52, 151);">{{ isEditMode ? 'Edit Country' : 'Add Country' }}</h1>
+
+    <div class="fieldContainer">
+      <div class="form-group">
+        <input class="Inputfield" id="name" type="text" formControlName="name" placeholder="Country Name" required />
+
+        <div class="error" *ngIf="countryForm.get('name')?.invalid && countryForm.get('name')?.touched">
+          <small *ngIf="countryForm.get('name')?.hasError('required')">Name is required.</small>
+          <small *ngIf="countryForm.get('name')?.hasError('minlength')">Minimum 2 characters.</small>
+        </div>
+
+      </div>
+
+
+      <div class="form-group">
+        <input class="Inputfield" id="code" type="text" formControlName="code" placeholder="Country Code" required />
+
+        <div class="error" *ngIf="countryForm.get('code')?.invalid && countryForm.get('code')?.touched">
+          <small *ngIf="countryForm.get('code')?.hasError('required')">Code is required.</small>
+          <small *ngIf="countryForm.get('code')?.hasError('minlength')">Minimum 2 characters.</small>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="form-actions">
+      <button class="Button" type="button" (click)="onCancel()">Cancel</button>
+      <button class="Button"   type="submit" [disabled]="countryForm.invalid">
+        {{ isEditMode ? 'Update' : 'Save' }}
+      </button>
+    </div>
+  </form>
+
+
+
+</div>

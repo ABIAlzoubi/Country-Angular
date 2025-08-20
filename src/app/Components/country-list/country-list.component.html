@@ -1,0 +1,32 @@
+<div style="padding: 1rem;">
+    
+    <button class="AddButton" [routerLink]="['/Create']" >Add new Country</button>
+    <input class="SearchInput" type="text" [(ngModel)]="searchTerm" placeholder="Country Name"/>
+    <button class="AddButton" style="position: relative;" (click)="searchCountries()">Search</button>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Code</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let country of filteredCountries">
+                <td>{{country.id}}</td>
+                <td>{{country.name}}</td>
+                <td>{{country.code}}</td>
+                <td>
+                    <div class="tableActionsContainer">
+                        <button class="deleteButton" (click)="openDeleteDialog(country)">Delete</button>
+
+                        <button class="updateButton" [routerLink]="['/Update', country.id]">Update</button>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
